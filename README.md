@@ -21,6 +21,13 @@ Adder-Test2/
 -README.md
 - .gitignore
 ```
+## Architecture Descriptions
+
+### Ripple-Carry Adder (RCA)
+
+### Carry-Lookahead Adder (CLA)
+
+### Prefix Adder (Kogge-Stone)
 
 ## Build Instructions
 *( )*
@@ -29,10 +36,18 @@ Adder-Test2/
 ## Results Summary
 *( )*
 ## Git Workflow
-*( )*
+
+### Branches Created 
+- 'main' - stable release branch
+- 'develop' - integration branch
+- 'feat/rca' - ripple-carry adder implementation
+
+### Commit history
+- Initial Project setup and structure
+- RCA: FA Implemented, N-bit(WIDTH) parameter implemented 
 
 ##Release Notes
-**v1.0** - Initial release
+**v1.0** (October,23,25) - Initial release
 - Implement RCA, CLA, and Prefix adders
 _ Functional Verification complete
 _ Synthesis and timing analysis incomplete
