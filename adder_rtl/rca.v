@@ -46,7 +46,7 @@ module ripple_carry_adder #(parameter WIDTH)
 	end
 endgenerate
 
-		assign o_result = {w_CARRY[WIDTH], w_SUM};
+		assign o_result = {w_CARRY[WIDTH], w_SUM}; //
 
 endmodule
 	
