@@ -1,0 +1,30 @@
+#simulation files
+*.vcd
+*.wlf
+*.vstf
+work/
+transcript
+Vsim.wlf
+
+#synthesis files
+*.log
+*.rpt
+*.sdc
+*.tcl
+.Xil/
+*.jou
+
+# OS files
+.DS_Store
+Thumbs.db
+
+#Editor Files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+#compiled Files
+*.o
+*.so
