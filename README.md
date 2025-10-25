@@ -24,7 +24,7 @@ Adder-Test2/
 ## Architecture Descriptions
 
 ### Ripple-Carry Adder (RCA)
-
+The RCA is implemented by chaining full adders together, with the carry output from each state feeding the next bit position. While this approach is the simplest and most area-efficient, it suffers from linear delay as the carry must ripple through all n bits sequentially.
 ### Carry-Lookahead Adder (CLA)
 
 ### Prefix Adder (Kogge-Stone)
