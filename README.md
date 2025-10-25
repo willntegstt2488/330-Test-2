@@ -50,4 +50,4 @@ The RCA is implemented by chaining full adders together, with the carry output f
 **v1.0** (October,23,25) - Initial release
 - Implement RCA, CLA, and Prefix adders
 _ Functional Verification complete
-_ Synthesis and timing analysis incomplete
+_ Synthesis and timing analysis incompletegit
