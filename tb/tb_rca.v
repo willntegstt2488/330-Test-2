@@ -2,13 +2,13 @@
 `timescale 1ns/1ps
 // tb for RCA
 
-Module tb_rca ();
+module tb_rca ();
 
-parameter WIDTH = 8
+parameter WIDTH = 64;
 
-	reg [WIDTH-1:0]_bit1;
-	reg [WIDTH-1:0]i_bit2;
-	wire [WIDTH:0] o_result;
+	reg [ WIDTH-1:0 ]i_add_term1;
+	reg [ WIDTH-1:0 ]i_add_term2;
+	wire [ WIDTH:0 ] o_result;
 	
 	//results for checking
 	reg [WIDTH:0] expected;
@@ -18,7 +18,7 @@ parameter WIDTH = 8
 	//Instantiate the RCA (dut)
 	ripple_carry_adder #(.WIDTH(WIDTH)) dut(
 		.i_add_term1(i_add_term1),
-		.i_add_term(i_add_term2),
+		.i_add_term2(i_add_term2),
 		.o_result(o_result)
 	);
 		
@@ -60,7 +60,7 @@ parameter WIDTH = 8
 		i_add_term2 = 15;
 		expected = 25;
 		#10;
-		check_result("10 + 15")
+		check_result("10 + 15");
 
 		//test case 4: Maximum Value (no overflow)
 
@@ -68,13 +68,13 @@ parameter WIDTH = 8
 		i_add_term2 = 0;
 		expected = (1 << WIDTH) -1;
 		#10;
-		check_result("MAX =0);
+		check_result("MAX + 0");
 		
 		//test case 5: Overflow Test
 
 		i_add_term1 = (1 << WIDTH) -1; 
 		i_add_term2 = 1;
-		expected - (1 << WIDTH);
+		expected = (1 << WIDTH);
 		check_result("MAX + 1 (overflow)");
 	
 		//test case 6: Middle Values
@@ -86,7 +86,7 @@ parameter WIDTH = 8
 		check_result("half + half");  //should set carry-out = 1
 		
 
-		/test case 7: Random Test 1
+		//test case 7: Random Test 1
 		
 		i_add_term1 = 123;
 		i_add_term2 = 45;
@@ -120,9 +120,9 @@ parameter WIDTH = 8
 	task check_result;
 		input [80*8-1:0] test_name;
 		begin
-			num_test = num_tests +1;
+			num_tests = num_tests +1;
 			if(o_result === expected) begin
-				$display("PASS: %0s | %0d + %0d = %0d", test_name,i_add_term1,i_add_term2,o_result);
+				$display("PASS: %0s | %0d + %0d = %0d )", test_name,i_add_term1,i_add_term2,o_result);
 				num_passed = num_passed + 1;
 			end else begin
 				$display("FAIL: %0s| %0d + %0d = %0d (expected %0d)", test_name, i_add_term1, i_add_term2, o_result, expected);

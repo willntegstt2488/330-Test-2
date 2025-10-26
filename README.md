@@ -45,7 +45,7 @@ The RCA is implemented by chaining full adders together, with the carry output f
 ### Commit history
 - Initial Project setup and structure
 - RCA: FA Implemented, N-bit(WIDTH) parameter implemented 
-
+- RCA: different bit widths tested under tb_rca
 ##Release Notes
 **v1.0** (October,23,25) - Initial release
 - Implement RCA, CLA, and Prefix adders
