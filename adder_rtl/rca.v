@@ -16,9 +16,8 @@ module full_adder (
 
 endmodule  
 
-	//now RCA wrapper
 
-module ripple_carry_adder #(parameter WIDTH)
+module ripple_carry_adder #(parameter WIDTH=8)
 	( input [WIDTH-1:0] i_add_term1, 
 	  input [WIDTH-1:0] i_add_term2,
 	  output [WIDTH : 0] o_result
@@ -34,7 +33,7 @@ module ripple_carry_adder #(parameter WIDTH)
 		
 
 		generate
-			for( ii = 0 , ii < WIDTH; ii = ii + 1) begin
+			for( ii = 0 ; ii < WIDTH; ii = ii + 1) begin
 			//instantiate your full_adder module
 			full_adder full_adder_inst( 
 			.i_bit1(i_add_term1[ii]),

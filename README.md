@@ -40,7 +40,7 @@ The RCA is implemented by chaining full adders together, with the carry output f
 ### Branches Created 
 - 'main' - stable release branch
 - 'develop' - integration branch
-- 'feat/rca' - ripple-carry adder implementation
+- 'feat/rca' - ripple-carry adder implementation > REVISED
 
 ### Commit history
 - Initial Project setup and structure
