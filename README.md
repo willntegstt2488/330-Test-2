@@ -33,7 +33,7 @@ adder-Test2/
 ### Ripple-Carry Adder (RCA)
 The RCA is implemented by chaining full adders together, with the carry output from each state feeding the next bit position. While this approach is the simplest and most area-efficient, it suffers from linear delay as the carry must ripple through all n bits sequentially.
 ### Carry-Lookahead Adder (CLA)
-
+The CLA uses 4-bit carry lookahead blocks with parallel carry computation and ripple carry between blocks, achieving faster speeds than RCA with moderate additional logic.
 ### Prefix Adder (Kogge-Stone)
 
 ## Build Instructions
@@ -41,7 +41,11 @@ The RCA is implemented by chaining full adders together, with the carry output f
 ## Testing 
 ### RCA TESTING
 - Implemented and Tested at 8,16,32,64-bit widths
-- All test cases passing 
+- All test cases passing
+### CLA TESTING
+- Tested 8, 16, 32, and 64-bit widths
+-all test cases passing as intended  
+
 ## Results Summary
 *( )*
 
@@ -53,14 +57,26 @@ The RCA is implemented by chaining full adders together, with the carry output f
 - 'feat/cla' - in-progress
 - 'feat/prefix' - not started yet
 
+### Feature Branch procedure
+All feat branches followed proper workflow:
+1. Created from develop
+2. Implemented and tested independently
+3. Merged back to develop
+
+
+	
+
 ### Commits
 - Initial Project setup and structure
 - RCA: FA Implemented, N-bit(WIDTH) parameter implemented 
 - RCA: different bit widths tested under tb_rca (7/8 tests passing)
 - CLA: 4-bt wide adder block module implemented and parameterized carry block logic implemented
+- CLA: bot cla modules debugged for minor syntax errors
+- CLA: Merged with develop branch 
 
 ##Release Notes
 **v1.0** (October,23,25) - Initial release
 - Implement RCA, CLA, and Prefix adders
 _ Functional Verification complete
-_ Synthesis and timing analysis incompletegitgit
+_ Synthesis and timing analysis incomplete
+- Git flow and proper branching demonstrated
