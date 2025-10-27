@@ -2,7 +2,7 @@
 
 // create default: 4-Bit CLA
 
-module 4bit_cla(
+module four_bit_cla(
 	input [ 3:0 ] a,
 	input [ 3:0 ] b,
 	input cin,
@@ -38,7 +38,7 @@ module cla #(parameter WIDTH = 8)
 
 	// CLA Carry Block param
 	localparam NUM_BLOCK = WIDTH/4;
-	wire [NUM_BLOCKS:0] carry;
+	wire [NUM_BLOCK:0] carry;
 	
 	assign carry[0] = C_in;
 
@@ -47,9 +47,9 @@ module cla #(parameter WIDTH = 8)
 
 		genvar ii;
 		generate 
-			for( ii = 0; ii < NUM_BLOCKS; ii = ii + 1) begin : CLA_BLOCKS
+			for( ii = 0; ii < NUM_BLOCK; ii = ii + 1) begin : CLA_BLOCKS
 				
-				4bit_cla block(
+				four_bit_cla block(
 					.a(i_bit1[ii*4 +: 4]), // automatically selects the right 4 bits for each block
 					.b(i_bit2[ii*4 +: 4]),
 					.cin(carry[ii]),
@@ -61,5 +61,5 @@ module cla #(parameter WIDTH = 8)
 
 		//Output logic
 	
-		assign C_out = carry[NUM_BLOCKS];
+		assign C_out = carry[NUM_BLOCK];
 endmodule
