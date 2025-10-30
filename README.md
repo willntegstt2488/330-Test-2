@@ -35,7 +35,7 @@ The RCA is implemented by chaining full adders together, with the carry output f
 ### Carry-Lookahead Adder (CLA)
 The CLA uses 4-bit carry lookahead blocks with parallel carry computation and ripple carry between blocks, achieving faster speeds than RCA with moderate additional logic.
 ### Prefix Adder (Kogge-Stone)
-
+The Parallel Prefix Adder (K.S.) uses parallel computation by levels and vector spans between bit positions to find carries. This fastest of the adders but also the one that takes up the most space.
 ## Build Instructions
 *( )*
 ## Testing 
@@ -53,9 +53,9 @@ The CLA uses 4-bit carry lookahead blocks with parallel carry computation and ri
 ### Branches Created 
 - 'main' - stable release branch
 - 'develop' - integration branch
-- 'feat/rca' - ripple-carry adder implementation > REVISED
-- 'feat/cla' - in-progress
-- 'feat/prefix' - not started yet
+- 'feat/rca' - ripple-carry adder implementation > REVISED- merged to develop
+- 'feat/cla' - Completed- merged to develop
+- 'feat/prefix' - Parallel Prefix Adder implemented, untested 
 
 ### Feature Branch procedure
 All feat branches followed proper workflow:
@@ -73,6 +73,8 @@ All feat branches followed proper workflow:
 - CLA: 4-bt wide adder block module implemented and parameterized carry block logic implemented
 - CLA: bot cla modules debugged for minor syntax errors
 - CLA: Merged with develop branch 
+- PPA: Parallel Prefix Adder code implemented
+
 
 ##Release Notes
 **v1.0** (October,23,25) - Initial release
