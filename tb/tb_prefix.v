@@ -1,30 +1,32 @@
 `timescale 1ns/1ps
-// tb for RCA
+// tb for PREFIX ADDER
 
 module tb_prefix ();
 
 parameter WIDTH = 8;
 
-	reg [ WIDTH-1:0 ]i_add_term1;
-	reg [ WIDTH-1:0 ]i_add_term2;
-	wire [ WIDTH-1:0 ] prefix_sum;
+	reg  [WIDTH-1:0]i_add_term1;
+	reg [WIDTH-1:0]i_add_term2;
+	wire [WIDTH-1:0] prefix_sum;
 	wire prefix_cout;
-	wire [ WIDTH:0 ] o_result;
+	wire [WIDTH:0] o_result;
 	
 	//results for checking
 	reg [WIDTH:0] expected;
 	integer num_tests;
 	integer num_passed;
 	
-	//Instantiate the cla 
-	 prefix #(.WIDTH(WIDTH)) dut(
+	//Instantiate the prefix 
+	 prefix_adder #(.WIDTH(WIDTH)) dut(
 		.a(i_add_term1),
-		.bi_add_term2),
+		.b(i_add_term2),
 		.cin(1'b0),
-		.sum(cla_sum),
-		.cout(cla_out)
+		.sum(prefix_sum),
+		.cout(prefix_out)
 	);
-	assign o_result = {prefix_out, prefix_sum};
+
+assign o_result = {prefix_out, prefix_sum};
+
 		
 	// Test stim
 	

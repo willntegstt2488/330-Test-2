@@ -1,6 +1,6 @@
 //parameterized parallel prefix adder- KS
 
-moudule prefix_adder #(parameter = 8)
+module prefix_adder #(parameter WIDTH = 8)
 
 	(input [WIDTH-1:0] a,
 	 input [WIDTH-1:0] b,
@@ -16,7 +16,7 @@ moudule prefix_adder #(parameter = 8)
 	// initial generate and propagate
 	wire [WIDTH-1:0] g,p;
 	assign g = a & b;
-	assign p = a ^ B;
+	assign p = a ^ b;
 	
 	// prefix tree levels 
 	// formatted G[level][bit] and P[level][bit]
@@ -46,7 +46,7 @@ moudule prefix_adder #(parameter = 8)
 			end else begin
 	//combine with the value SPAN positions back  (Gi:j) = (Gi:k) tensor product (Gk-1:j)
 				
-				assign G[lvl][i] = G[lvl-1][i] | (P[lvl-1[i] & G[lvl-1][i-SPAN]);
+				assign G[lvl][i] = G[lvl-1][i] | (P[lvl-1][i] & G[lvl-1][i-SPAN]);
 				assign P[lvl][i] = P[lvl-1][i] & P[lvl-1][i-SPAN];
 				end
 			end	
