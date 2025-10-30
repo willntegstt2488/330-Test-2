@@ -26,7 +26,7 @@ case $ADDER in
 
 	prefix) 
 		echo "Testing Prefix.."
-		iverilog -o prefix_sim adder_rtl/prefix.v tb/tb_prefx.v
+		iverilog -o prefix_sim adder_rtl/prefix.v tb/tb_prefix.v
 		vvp prefix_sim
 		;;
 
