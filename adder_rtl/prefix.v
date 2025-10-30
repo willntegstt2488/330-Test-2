@@ -61,5 +61,13 @@ moudule prefix_adder #(parameter = 8)
 	genvar c;
 	generate
 		for (c = 0; c < WIDTH; c = c + 1) begin: carry_computation
-		
+			
+			assign carry[c+1] = G[LEVELS][c] | (P[LEVELS][c] & cin);
+		end
+	endgenerate
+	
+	assign sum = p ^ carry[WIDTH-1:0];
+	assign cout = carry[WIDTH];
+endmodule
+	
 
