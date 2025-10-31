@@ -2,10 +2,10 @@
 
 
 
-if [-z "1"]; then
+if [-z "$1"]; then
 	echo "Usage: ./run_sim.sh <adder_type>"
 	echo "adder_type: rca, cla, prefix, or all"
-	eit 1
+	exit 1
 fi
 
 ADDER= $1
@@ -32,7 +32,7 @@ case $ADDER in
 
 	all)
 		echo "Testing all adders... "
-		iverilog -o all_sim adder_rtl/*.v tb/tb_adder.v
+		iverilog -o all_sim adder_rtl/*.v tb/tb_adders.v
 		vvp all_sim
 		;;
 	*)
